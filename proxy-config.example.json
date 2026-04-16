@@ -1,0 +1,41 @@
+{
+  "listen": "127.0.0.1:8080",
+  "ca_cert": "certs/ca.pem",
+  "ca_key": "certs/ca-key.pem",
+  "cert_cache_dir": "certs/dynamic",
+  "log_dir": "logs",
+  "max_connections": 600,
+
+  "tls_profiles": {
+    "chrome": {"fingerprint": "chrome_auto"},
+    "firefox": {"fingerprint": "firefox_auto"},
+    "safari": {"fingerprint": "safari_auto"}
+  },
+
+  "rules": [
+    {
+      "name": "Example Cloudflare bypass",
+      "match": {"domain": "*.example.com", "port": [443, 8443]},
+      "action": "mitm",
+      "tls_profile": "chrome",
+      "inject_headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+      },
+      "log": true
+    }
+  ],
+
+  "default_action": "tunnel",
+
+  "udp": {
+    "enabled": true,
+    "tracker_translate": true,
+    "tracker_ports": [80, 443, 451, 1337, 2710, 2810, 6881, 6969, 8000, 8080, 8443, 51413]
+  },
+
+  "api": {
+    "listen": "127.0.0.1:8082",
+    "max_history": 2000,
+    "intercept_timeout_seconds": 300
+  }
+}
