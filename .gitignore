@@ -1,0 +1,39 @@
+# Scripts with hardcoded credentials
+check_*.py
+check_*.ps1
+test_*.py
+test_*.ps1
+force_*.py
+resume_*.py
+start_*.py
+switch_*.py
+revert_*.py
+find_*.py
+fix_*.py
+configure-apps.ps1
+setup-certs.ps1
+enable_ygg*.ps1
+deploy_ygg.ps1
+set_peer_proxy.ps1
+
+# Certificates
+certs/
+*.pfx
+*.pem
+*.key
+
+# Logs and cache
+*.log
+logs/
+.cache/
+__pycache__/
+
+# Build
+go/trackerproxy
+go/*.exe
+
+# CodeGraph
+.codegraph/
+
+# Config with potential secrets
+proxy-config.json
